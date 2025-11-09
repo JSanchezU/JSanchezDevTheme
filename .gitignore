@@ -1,0 +1,12 @@
+# WordPress / Flynt
+vendor/
+node_modules/
+.env
+.DS_Store
+.idea/
+.vscode/
+wp-admin/
+wp-includes/
+dist/
+.cache/
+
