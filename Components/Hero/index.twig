@@ -1,0 +1,73 @@
+<flynt-component name="Hero" {{ options.theme ? 'data-theme="' ~ options.theme ~ '"' }}>
+  <section class="hero">
+    <div class="hero__container container">
+      <div class="hero__content">
+        <header class="hero__header">
+          {% if title %}
+            <h1 class="hero__title">{{ title|e }}</h1>
+          {% endif %}
+          {% if subtitle %}
+            <p class="hero__subtitle">{{ subtitle|e }}</p>
+          {% endif %}
+        </header>
+
+        {% if highlights %}
+          <ul class="hero__highlights">
+            {% for item in highlights %}
+              <li class="hero__highlight">• {{ item.text|e }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if buttons %}
+          <div class="hero__actions">
+            {% for button in buttons %}
+              <a href="{{ button.url|escape('url') }}" class="hero__button hero__button--{{ button.modifier|default('primary') }}">
+                {{ button.label|e }}
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if socials %}
+          <div class="hero__social">
+            {% for social in socials %}
+              <a href="{{ social.url|escape('url') }}" target="_blank" rel="noopener" class="hero__social-link" aria-label="{{ social.label|e }}">
+                {% if social.icon %}
+                  <figure class="hero__social-figure">
+                    {% if social.icon.post_mime_type == 'image/svg+xml' %}
+                      <img
+                        class="hero__social-icon hero__social-icon--svg lazyload"
+                        src="{{ placeholderImage(social.icon.width, social.icon.height, 'rgba(125, 125, 125, 0.1)') }}"
+                        width="{{ social.icon.width }}"
+                        height="{{ social.icon.height }}"
+                        data-src="{{ social.icon.src }}"
+                        alt="{{ social.icon.alt|default(social.label)|e }}">
+                    {% else %}
+                      <img
+                        class="hero__social-icon lazyload"
+                        src="{{ social.icon.src|resizeDynamic(0, 64) }}"
+                        width="{{ (64 * social.icon.aspect)|round }}"
+                        height="64"
+                        srcset="{{ placeholderImage((64 * social.icon.aspect)|round, 64, 'rgba(125, 125, 125, 0.1)') }}"
+                        data-srcset="
+                          {{ social.icon.src|resizeDynamic(0, 128) }} {{ (social.icon.aspect * 128)|round }}w,
+                          {{ social.icon.src|resizeDynamic(0, 96) }} {{ (social.icon.aspect * 96)|round }}w,
+                          {{ social.icon.src|resizeDynamic(0, 64) }} {{ (social.icon.aspect * 64)|round }}w"
+                        data-sizes="auto"
+                        alt="{{ social.icon.alt|default(social.label)|e }}">
+                    {% endif %}
+                    {% if social.icon.caption %}
+                      <figcaption class="sr-only">{{ social.icon.caption|e }}</figcaption>
+                    {% endif %}
+                  </figure>
+                {% endif %}
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </section>
+</flynt-component>
