@@ -1,0 +1,65 @@
+﻿.about-me {
+  background-color: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  padding-block: 5rem;
+  padding-inline: 1rem;
+
+  &__wrapper {
+    inline-size: 100%;
+    max-inline-size: 1200px;
+  }
+
+  &__grid {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+  }
+
+  &__content {
+    flex: 1 1 50%;
+  }
+
+  &__heading {
+    color: #222;
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-block-end: 1.5rem;
+  }
+
+  &__text {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.7;
+
+    p + p {
+      margin-block-start: 1rem;
+    }
+  }
+
+  &__image {
+    flex: 1 1 40%;
+  }
+
+  &__img {
+    block-size: auto;
+    border-radius: 1rem;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    &__grid {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    &__image {
+      margin-block-end: 2rem;
+      order: -1;
+    }
+  }
+}

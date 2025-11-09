@@ -1,0 +1,28 @@
+<flynt-component name="AboutMe" load:on="idle">
+  <section class="about-me">
+    <div class="about-me__wrapper container">
+      
+      <div class="about-me__grid">
+        
+        <div class="about-me__content">
+          {% if aboutMe_heading %}
+            <h2 class="about-me__heading">{{ aboutMe_heading|e('wp_kses_post') }}</h2>
+          {% endif %}
+
+          {% if aboutMe_content %}
+            <div class="about-me__text">{{ aboutMe_content|e('wp_kses_post') }}</div>
+          {% endif %}
+        </div>
+
+        {% if aboutMe_image %}
+          <figure class="about-me__image">
+            <img
+              class="about-me__img"
+              src="{{ aboutMe_image.src|resizeDynamic(1200, 0) }}"
+              alt="{{ aboutMe_image.alt|default('') }}">
+          </figure>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</flynt-component>
